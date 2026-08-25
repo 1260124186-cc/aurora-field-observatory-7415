@@ -1,0 +1,37 @@
+{
+  "shape": "backend",
+  "service": {
+    "command": "go run ./cmd/observatory",
+    "startup_timeout_seconds": 30,
+    "health": {
+      "url": "http://127.0.0.1:18087/healthz",
+      "contains": "healthy"
+    },
+    "api": {
+      "url": "http://127.0.0.1:18087/stations",
+      "contains": "station-north"
+    }
+  },
+  "workflow_checks": [
+    {
+      "workflow_id": "station-registration",
+      "url": "http://127.0.0.1:18087/stations",
+      "contains": "station-north"
+    },
+    {
+      "workflow_id": "capture-intake",
+      "url": "http://127.0.0.1:18087/digests/demo-window",
+      "contains": "demo-window"
+    },
+    {
+      "workflow_id": "signal-review",
+      "url": "http://127.0.0.1:18087/reviews",
+      "contains": "review-capture-demo-signal-demo"
+    },
+    {
+      "workflow_id": "digest-export",
+      "url": "http://127.0.0.1:18087/stations/station-north",
+      "contains": "Aurora North"
+    }
+  ]
+}
