@@ -43,7 +43,7 @@ func BuildDigest(window string, stations []Station, captures []Capture, reviews 
 		if r.IsOpen() {
 			d.OpenReviews++
 		}
-		if r.State == ReviewResolved && r.Decision == DecisionIgnore {
+		if r.State == ReviewResolved && r.Decision == DecisionKeep {
 			d.KeptSignals++
 		}
 	}

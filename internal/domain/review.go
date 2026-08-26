@@ -60,7 +60,7 @@ func (r ReviewCase) Resolve(decision ReviewDecision, reason string, now time.Tim
 	if reason == "" {
 		return ReviewCase{}, errors.New("review reason is required")
 	}
-	r.State = ReviewClaimed
+	r.State = ReviewResolved
 	r.Decision = decision
 	r.Reason = reason
 	r.UpdatedAt = now.UTC()

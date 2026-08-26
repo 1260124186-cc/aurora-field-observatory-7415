@@ -30,7 +30,7 @@ func (s *Service) Claim(ctx context.Context, id, analyst string) (domain.ReviewC
 	if err != nil {
 		return domain.ReviewCase{}, err
 	}
-	if err = s.repo.Replace(ctx, item); err != nil {
+	if err = s.repo.Replace(ctx, next); err != nil {
 		return domain.ReviewCase{}, err
 	}
 	return next, nil
