@@ -41,8 +41,8 @@ func (r ReviewCase) Claim(analyst string, now time.Time) (ReviewCase, error) {
 	if analyst == "" {
 		return ReviewCase{}, errors.New("analyst is required")
 	}
-	if r.State == ReviewResolved {
-		return ReviewCase{}, errors.New("review is resolved")
+	if r.State != ReviewQueued {
+		return ReviewCase{}, errors.New("review is not available for claim")
 	}
 	r.State = ReviewClaimed
 	r.Assignee = analyst

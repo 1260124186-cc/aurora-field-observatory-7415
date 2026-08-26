@@ -29,9 +29,6 @@ func (s *Server) handleReviewAction(w http.ResponseWriter, r *http.Request) {
 			writeError(w, 400, err)
 			return
 		}
-		if strings.TrimSpace(input.Analyst) == "" {
-			input.Analyst = "unassigned"
-		}
 		item, err := s.app.Reviews.Claim(r.Context(), id, input.Analyst)
 		if err != nil {
 			writeError(w, 400, err)

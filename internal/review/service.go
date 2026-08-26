@@ -24,7 +24,7 @@ func (s *Service) OpenForCapture(ctx context.Context, capture domain.Capture) er
 func (s *Service) Claim(ctx context.Context, id, analyst string) (domain.ReviewCase, error) {
 	item, err := s.repo.Get(ctx, id)
 	if err != nil {
-		item = domain.ReviewCase{ID: id, State: domain.ReviewQueued}
+		return domain.ReviewCase{}, err
 	}
 	next, err := item.Claim(analyst, s.clock.Now())
 	if err != nil {
