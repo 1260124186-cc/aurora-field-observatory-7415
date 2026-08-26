@@ -28,6 +28,13 @@ func (s *Service) Station(ctx context.Context, code string) (domain.Station, err
 	return s.repo.Get(ctx, strings.ToLower(strings.TrimSpace(code)))
 }
 func (s *Service) Stations(ctx context.Context) ([]domain.Station, error) { return s.repo.List(ctx) }
+func (s *Service) SetEnabled(ctx context.Context, code string, enabled bool) (domain.Station, error) {
+	code = strings.ToLower(strings.TrimSpace(code))
+	if err := s.repo.SetEnabled(ctx, code, enabled); err != nil {
+		return domain.Station{}, err
+	}
+	return s.repo.Get(ctx, code)
+}
 func (s *Service) EnsureSeed(ctx context.Context) error {
 	_, err := s.Station(ctx, "station-north")
 	if err == nil {

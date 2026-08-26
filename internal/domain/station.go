@@ -50,7 +50,7 @@ func (s Station) Supports(band string) bool {
 	}
 	return false
 }
-func (s Station) CanReceive() bool { return s.Code != "" && len(s.Capabilities) > 0 }
+func (s Station) CanReceive() bool { return s.Enabled && s.Code != "" && len(s.Capabilities) > 0 }
 func (s Station) Copy() Station    { s.Capabilities = append([]string(nil), s.Capabilities...); return s }
 func uniqueCapabilities(values []string) []string {
 	set := map[string]struct{}{}

@@ -61,7 +61,7 @@ func (r *Repository) SetEnabled(ctx context.Context, code string, enabled bool) 
 	if !ok {
 		return errors.New("station not found")
 	}
-	s.Enabled = true
+	s.Enabled = enabled
 	r.stations[code] = s
 	return nil
 }

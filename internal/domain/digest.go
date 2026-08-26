@@ -17,6 +17,9 @@ func BuildDigest(window string, stations []Station, captures []Capture, reviews 
 	d := Digest{Window: window}
 	enabled := map[string]bool{}
 	for _, s := range stations {
+		if !s.Enabled {
+			continue
+		}
 		enabled[s.Code] = true
 		d.StationCount++
 	}

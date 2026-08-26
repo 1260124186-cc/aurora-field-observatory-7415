@@ -13,8 +13,10 @@ func (a *Application) Health(ctx context.Context) Health {
 		return Health{Status: "degraded"}
 	}
 	enabled := 0
-	for range stations {
-		enabled++
+	for _, s := range stations {
+		if s.Enabled {
+			enabled++
+		}
 	}
 	if enabled == 0 {
 		return Health{Status: "degraded"}
