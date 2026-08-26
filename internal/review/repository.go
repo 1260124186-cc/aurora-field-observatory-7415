@@ -51,6 +51,9 @@ func (r *Repository) Replace(ctx context.Context, item domain.ReviewCase) error 
 	return nil
 }
 func (r *Repository) List(ctx context.Context) ([]domain.ReviewCase, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	out := make([]domain.ReviewCase, 0, len(r.items))

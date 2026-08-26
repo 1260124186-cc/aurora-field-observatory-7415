@@ -48,6 +48,9 @@ func (r *Repository) CaptureByID(ctx context.Context, id string) (domain.Capture
 	return copy, nil
 }
 func (r *Repository) All(ctx context.Context) ([]domain.Capture, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
 	r.mu.RLock()
 	items := make([]domain.Capture, 0, len(r.captures))
 	for id, c := range r.captures {
@@ -56,6 +59,9 @@ func (r *Repository) All(ctx context.Context) ([]domain.Capture, error) {
 		}
 	}
 	r.mu.RUnlock()
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
 	sort.SliceStable(items, func(i, j int) bool { return items[i].AcceptedAt.Before(items[j].AcceptedAt) })
 	return items, nil
 }

@@ -39,6 +39,9 @@ func (r *Repository) Get(ctx context.Context, code string) (domain.Station, erro
 	return s.Copy(), nil
 }
 func (r *Repository) List(ctx context.Context) ([]domain.Station, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	out := make([]domain.Station, 0, len(r.stations))
