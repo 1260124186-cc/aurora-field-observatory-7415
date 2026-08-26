@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "name": "aurora-field-observatory",
+  "summary": "极光野外信号观测服务，用于站点登记、信号批次接收、复核协作和观测窗口摘要。",
+  "project_type": "科研观测后端 Web 服务",
+  "delivery_intro": "一款后端服务，处理野外观测站登记、极光信号批次接收、质量复核和窗口摘要导出。",
+  "user_roles": [
+    "科考协调员",
+    "信号分析员",
+    "任务主管"
+  ],
+  "entities": [
+    "Station",
+    "Capture",
+    "Signal",
+    "ReviewCase",
+    "Digest"
+  ],
+  "workflows": [
+    {
+      "id": "station-registration",
+      "name": "站点登记",
+      "actor": "科考协调员",
+      "entry": "POST /stations",
+      "steps": [
+        "校验站点代码与能力",
+        "保存启用站点"
+      ],
+      "success": "返回已登记站点",
+      "failure": "重复代码或能力为空",
+      "verification": "GET /stations 返回种子站点"
+    },
+    {
+      "id": "capture-intake",
+      "name": "批次接收与编排",
+      "actor": "科考协调员",
+      "entry": "POST /captures",
+      "steps": [
+        "校验站点和窗口",
+        "标准化信号并创建复核案件"
+      ],
+      "success": "返回已接收批次",
+      "failure": "站点不存在或信号无效",
+      "verification": "GET /digests/demo-window 返回摘要"
+    },
+    {
+      "id": "signal-review",
+      "name": "信号复核",
+      "actor": "信号分析员",
+      "entry": "POST /reviews/{id}/resolve",
+      "steps": [
+        "领取待复核案件",
+        "记录保留或忽略结论"
+      ],
+      "success": "案件变为 resolved",
+      "failure": "案件不存在或理由为空",
+      "verification": "GET /reviews 返回种子案件"
+    },
+    {
+      "id": "digest-export",
+      "name": "摘要导出",
+      "actor": "任务主管",
+      "entry": "GET /digests/{window}",
+      "steps": [
+        "汇总窗口内的批次",
+        "统计案件与优先站点"
+      ],
+      "success": "返回结构化摘要",
+      "failure": "窗口格式错误",
+      "verification": "GET /stations/station-north 返回站点详情"
+    }
+  ],
+  "module_plan": [
+    {
+      "package": "internal/domain",
+      "workflow_ids": [
+        "station-registration",
+        "capture-intake",
+        "signal-review",
+        "digest-export"
+      ]
+    },
+    {
+      "package": "internal/catalog",
+      "workflow_ids": [
+        "station-registration",
+        "capture-intake",
+        "digest-export"
+      ]
+    },
+    {
+      "package": "internal/ingest",
+      "workflow_ids": [
+        "capture-intake",
+        "digest-export"
+      ]
+    },
+    {
+      "package": "internal/review",
+      "workflow_ids": [
+        "signal-review",
+        "capture-intake",
+        "digest-export"
+      ]
+    },
+    {
+      "package": "internal/export",
+      "workflow_ids": [
+        "digest-export"
+      ]
+    },
+    {
+      "package": "internal/httpapi",
+      "workflow_ids": [
+        "station-registration",
+        "capture-intake",
+        "signal-review",
+        "digest-export"
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "name": "stations API",
+      "workflow_ids": [
+        "station-registration"
+      ]
+    },
+    {
+      "name": "captures API",
+      "workflow_ids": [
+        "capture-intake"
+      ]
+    },
+    {
+      "name": "reviews API",
+      "workflow_ids": [
+        "signal-review"
+      ]
+    },
+    {
+      "name": "digests API",
+      "workflow_ids": [
+        "digest-export"
+      ]
+    }
+  ]
+}
