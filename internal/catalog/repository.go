@@ -23,7 +23,6 @@ func (r *Repository) Add(ctx context.Context, s domain.Station) error {
 	if _, ok := r.stations[s.Code]; ok {
 		return errors.New("station already exists")
 	}
-	s.Enabled = false
 	r.stations[s.Code] = s.Copy()
 	return nil
 }

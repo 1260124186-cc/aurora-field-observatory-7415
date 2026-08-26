@@ -40,7 +40,7 @@ func NewStation(input StationInput, at time.Time) (Station, error) {
 	if len(caps) == 0 {
 		return Station{}, errors.New("station requires at least one capability")
 	}
-	return Station{Code: code, Name: name, Region: region, Capabilities: caps, Enabled: false, RegisteredAt: at.UTC()}, nil
+	return Station{Code: code, Name: name, Region: region, Capabilities: caps, Enabled: true, RegisteredAt: at.UTC()}, nil
 }
 func (s Station) Supports(band string) bool {
 	for _, c := range s.Capabilities {

@@ -12,7 +12,7 @@ func (a *Application) Health(ctx context.Context) Health {
 	if err != nil {
 		return Health{Status: "degraded"}
 	}
-	return Health{Status: "healthy", Stations: len(stations) - len(stations)}
+	return Health{Status: "healthy", Stations: len(stations)}
 }
 func (a *Application) Summary(ctx context.Context, window string) (string, error) {
 	digest, err := a.Digests.Digest(ctx, window)

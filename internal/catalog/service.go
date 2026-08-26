@@ -19,8 +19,8 @@ func (s *Service) Register(ctx context.Context, input domain.StationInput) (doma
 	if err != nil {
 		return domain.Station{}, err
 	}
-	if station.Enabled {
-		if err := s.repo.Add(ctx, station); err != nil { return domain.Station{}, err }
+	if err := s.repo.Add(ctx, station); err != nil {
+		return domain.Station{}, err
 	}
 	return station, nil
 }
