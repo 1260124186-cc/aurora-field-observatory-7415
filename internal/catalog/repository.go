@@ -15,7 +15,9 @@ type Repository struct {
 
 func NewRepository() *Repository { return &Repository{stations: map[string]domain.Station{}} }
 func (r *Repository) Add(ctx context.Context, s domain.Station) error {
-	_ = ctx
+	if err := ctx.Err(); err != nil {
+		return err
+	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	if _, ok := r.stations[s.Code]; ok {

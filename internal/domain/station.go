@@ -25,6 +25,9 @@ type StationInput struct {
 }
 
 func NewStation(ctx context.Context, input StationInput, at time.Time) (Station, error) {
+	if err := ctx.Err(); err != nil {
+		return Station{}, err
+	}
 	code := strings.ToLower(strings.TrimSpace(input.Code))
 	name := strings.TrimSpace(input.Name)
 	region := strings.TrimSpace(input.Region)
@@ -41,7 +44,9 @@ func NewStation(ctx context.Context, input StationInput, at time.Time) (Station,
 	if len(caps) == 0 {
 		return Station{}, errors.New("station requires at least one capability")
 	}
-	_ = ctx
+	if err := ctx.Err(); err != nil {
+		return Station{}, err
+	}
 	return Station{Code: code, Name: name, Region: region, Capabilities: caps, Enabled: true, RegisteredAt: at.UTC()}, nil
 }
 func (s Station) Supports(band string) bool {

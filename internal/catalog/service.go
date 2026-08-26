@@ -15,11 +15,14 @@ type Service struct {
 
 func NewService(repo *Repository, clock Clock) *Service { return &Service{repo: repo, clock: clock} }
 func (s *Service) Register(ctx context.Context, input domain.StationInput) (domain.Station, error) {
-	station, err := domain.NewStation(context.Background(), input, s.clock.Now())
+	if err := ctx.Err(); err != nil {
+		return domain.Station{}, err
+	}
+	station, err := domain.NewStation(ctx, input, s.clock.Now())
 	if err != nil {
 		return domain.Station{}, err
 	}
-	if err := s.repo.Add(context.Background(), station); err != nil {
+	if err := s.repo.Add(ctx, station); err != nil {
 		return domain.Station{}, err
 	}
 	return station, nil

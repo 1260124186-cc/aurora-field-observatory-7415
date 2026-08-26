@@ -1,7 +1,6 @@
 package httpapi
 
 import (
-	"context"
 	"example.com/aurora-field-observatory/internal/domain"
 	"net/http"
 	"strings"
@@ -29,7 +28,7 @@ func (s *Server) handleStations(w http.ResponseWriter, r *http.Request) {
 			writeError(w, 400, err)
 			return
 		}
-		item, err := s.app.Stations.Register(context.Background(), input)
+		item, err := s.app.Stations.Register(r.Context(), input)
 		if err != nil {
 			writeError(w, 400, err)
 			return
